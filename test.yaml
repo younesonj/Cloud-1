@@ -1,0 +1,17 @@
+- hosts: localhost
+  connection: local
+  tasks:
+    - name: The folder exists
+      file:
+        path: /tmp/cloud1-test
+        state: directory
+
+    - name: The file has the right content
+      copy:
+        content: "Hello from Ansible\n"
+        dest: /tmp/cloud1-test/hello.txtType
+
+    - name: The old file is removed
+      file:
+        path: "/tmp/cloud1-test/hello.txtType 'nano -h' for a list of available options."
+        state: absent
